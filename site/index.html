@@ -95,7 +95,8 @@ nav .links a:hover{color:var(--accent)}
 .timeline .tag.light{background:var(--cream);color:var(--c)}
 .timeline h3{color:var(--cream);font-family:Fraunces,serif;font-weight:800;font-size:24px;margin-bottom:8px}
 .timeline p{color:#e2d6bb;font-size:15.5px;margin:0}
-.mapfig{margin:32px 0 28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.mapfig{margin:32px 0 28px;max-width:742px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mapfig img{width:100%;height:auto}
 .join{background:var(--rust);color:#fff;text-align:left}
 .join h2{color:#fff}
 .join p{color:#fbe9df;font-size:18px}
@@ -131,7 +132,7 @@ footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
 
 <section class="band ack" aria-labelledby="ack-h"><div class="wrap">
   <h2 id="ack-h">Acknowledgement of Country</h2>
-  <p>Gariwerd Trail Running acknowledges the Djab Wurrung and Jardwadjali as the Traditional Owners and original custodians of Gariwerd, including their unique ability to care for Country and deep spiritual connection to it. We honour Elders past, present and emerging, whose knowledge and wisdom has ensured the continuation of culture and traditional practices.</p>
+  <p>Gariwerd Trail Running acknowledges the Djab Wurrung and Jardwadjali as the Traditional Owners and original custodians of Gariwerd, including their unique ability to care for Country and deep spiritual connection to it. We honour Elders past and present, whose knowledge and wisdom has ensured the continuation of culture and traditional practices.</p>
 </div></section>
 
 <section class="band" id="about"><div class="wrap split">
@@ -143,7 +144,7 @@ footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
   <ul class="connect">
     <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 L10 10 L15 17 L19 12 L26 22 Z" fill="#77a8a6"/><path d="M10 10 L15 17 L12 22 L2 22 Z" fill="#2b5966"/></svg><div><b>Connecting with Country</b>We educate and foster connection to the surrounding environment, and appreciation for the cultural significance of the area.</div></li>
     <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="14" r="7" fill="#c87533"/><circle cx="18" cy="14" r="7" fill="#b5432c" opacity=".85"/></svg><div><b>Connecting people</b>We build community connection while having a positive influence on mental and physical health.</div></li>
-    <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20 C9 6, 19 6, 25 20" fill="none" stroke="#3f8199" stroke-width="3" stroke-linecap="round"/><circle cx="3" cy="20" r="3" fill="#6d2222"/><circle cx="25" cy="20" r="3" fill="#6d2222"/></svg><div><b>Connecting visitors and locals</b>We link visiting and local runners, and encourage trail running trips outside the busy event weekends.</div></li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20 C9 6, 19 6, 25 20" fill="none" stroke="#3f8199" stroke-width="3" stroke-linecap="round"/><circle cx="3" cy="20" r="3" fill="#6d2222"/><circle cx="25" cy="20" r="3" fill="#6d2222"/></svg><div><b>Connecting visitors and locals</b>We link visiting and local runners, and encourage visitation at all times throughout the year.</div></li>
   </ul>
 </div></section>
 
@@ -185,7 +186,7 @@ footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
 <section class="band" id="map"><div class="wrap">
   <h2>The trail network from Halls Gap</h2>
   <p class="lede" style="margin-top:16px">Our subway-style map shows how the trails link up, from a short loop up Chatauqua Peak to the 34 km Mt Rosea circuit. Designed by trail runners, for trail runners. This is installed on a sign at the entrance to the trails in Halls Gap, but click the button below to open the interactive map.</p>
-  <figure class="mapfig"><img src="img/trail-map.webp" alt="Subway-style map of the trail running network from Halls Gap, showing six colour-coded loops and their distances" loading="lazy"></figure>
+  <figure class="mapfig"><img src="img/trail-sign.jpg" width="742" height="556" alt="GTR volunteers with shovels beside the newly installed trail runners map sign at the trail entrance in Halls Gap" loading="lazy"></figure>
   <p style="margin:-8px 0 0"><a class="btn" href="trail-map.html">Plan your own route</a></p>
 </div></section>
 
@@ -228,7 +229,7 @@ const done=[
  ['Connection','#c87533','Friday runs since January 2024','Over 160 runners and counting, the Friday morning run (or walk) is now an institution for locals and visitors. Known for being inclusive &amp; welcoming, it\'s our point of connection.'],
  ['Partnerships','#b5432c','Trail Running discussion panels','Formed through partnerships with event organisers, a series of discussion panels featuring GTR locals introducing the audience to Gariwerd trails with a values-based focus.'],
  ['Engagement','#3f8199','Gariwerd Trail Running podcast','We created a podcast available on all major platforms, a deep-dive into the trails of Gariwerd, featuring special guests including Australia\'s top trail runners.'],
- ['Destination','#6d2222','Mapping the Trail Network','Taking inspiration from the mountain-biking world but also some famous subway maps, our goal was to help visualise the plethora of route options to runners. First a physical sign and now an interactive online tool.']];
+ ['Destination','#6d2222','Mapping the Trail Network','Taking inspiration from the mountain-biking world and some famous subway maps, this helps visualise the plethora of route options for runners. First a physical sign and now an interactive online tool.']];
 document.getElementById('done').innerHTML=done.map(d=>`<li style="--c:${d[1]}"><span class="tag${d[1]==='#6d2222'?' light':''}">${d[0]}</span><h3>${d[2]}</h3><p>${d[3]}</p></li>`).join('');
 }
 </script>
