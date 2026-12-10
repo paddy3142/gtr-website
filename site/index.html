@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gariwerd Trail Running</title>
+<meta name="claude:search" content="Draft website for a volunteer-run trail running community in a national park, with its vision, purpose, strategic pillars, weekly group runs, committee profiles, completed projects and a subway-style trail network map. Sunset photography and layered mountain ridgelines in teal, ochre and rust. A club or community group homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Jost:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, local club website; proud of place, welcoming to beginners
+   IDEA the GTR 1-pagers and logo: layered Gariwerd ridgelines in the seven brand colours
+   PICTURE sunset runner on the sandstone, with brand ridgelines rising over its foot
+   COLOUR cream ground, deep teal ink, ochre/rust accents, maroon-earth bands; night = earth ground, cream ink
+   TYPE Fraunces (logo-like chunky serif) for headings, Jost for names/labels, Inter for text
+   LAYOUT full-bleed photo hero with title in the sky; bands below alternate cream and earth; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe0,#1d1413);--card:light-dark(#fffaf0,#2a1c1a);--ink:light-dark(#22343a,#efe6cf);--soft:light-dark(#4c5f63,#c9bda4);
+--head:light-dark(#2b5966,#a9c4c0);--accent:light-dark(#b5432c,#e0794f);--line:light-dark(#dcd1b6,#4a3430);
+--teal:#3f8199;--sage:#77a8a6;--mist:#a9c4c0;--ochre:#c87533;--rust:#b5432c;--maroon:#6d2222;--earth:#3e1c1c;--cream:#ece2c6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,48px);color:var(--head)}
+h3{font-family:Jost,system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:0;color:var(--accent)}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+.draft{background:var(--maroon);color:var(--cream);font:500 14px/1.4 Jost,sans-serif;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+.brand{font:800 20px Fraunces,serif;color:var(--head);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font:500 15px Jost,sans-serif;padding:6px 0}
+nav .links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;background:var(--rust);color:#fff;border:2px solid var(--rust)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-content:start;color:#fff;background:#3a2a22;overflow:hidden}
+.hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 58%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,18,.62) 0%,rgba(25,20,18,.15) 45%,transparent 70%);z-index:1}
+.hero .copy{position:relative;z-index:2;padding:clamp(40px,8vw,110px) max(5vw,16px) 0;max-width:780px}
+.hero h1{font-size:clamp(48px,8vw,92px);color:#fff}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34em;margin:18px 0 28px;color:#f3eadb}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ridges{position:absolute;left:0;right:0;bottom:-1px;height:clamp(90px,16vw,190px);z-index:2;width:100%}
+.ack{background:var(--earth);color:var(--cream)}
+.ack .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px 48px;align-items:start}
+.ack h2{color:var(--cream);font-size:clamp(26px,3vw,34px)}
+.ack p{color:#e2d6bb;margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.connect{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.connect li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 20px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.connect svg{width:28px;height:28px}
+.connect b{font:600 18px Jost,sans-serif;color:var(--head);display:block}
+.purpose{background:var(--head);color:var(--bg)}
+.purpose h2{color:var(--bg)}
+.vp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin:36px 0 56px}
+.vp small{font:600 16px Jost,sans-serif;color:var(--cream);opacity:.85;display:block;margin-bottom:8px}
+:root .purpose .vp small{color:inherit}
+.vp blockquote{margin:0;font:600 clamp(22px,2.6vw,30px)/1.3 Fraunces,serif;letter-spacing:-.01em}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pillar{background:var(--bg);color:var(--ink);border-radius:16px;padding:0 20px 20px;overflow:hidden}
+.pillar svg{display:block;width:calc(100% + 40px);margin:0 -20px 14px;height:54px}
+.pillar b{display:block;font:600 16px/1.35 Jost,sans-serif;color:var(--head);margin:6px 0 8px}
+.pillar p{font-size:15px;margin:0;color:var(--soft)}
+.vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{border:1.5px solid color-mix(in srgb,var(--bg) 60%,transparent);border-radius:999px;padding:6px 14px;font:500 15px Jost,sans-serif}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.run{border-top:6px solid var(--c);background:var(--card);border-radius:4px 4px 16px 16px;padding:22px}
+.run .when{font:600 15px Jost,sans-serif;color:var(--soft)}
+.run h3{margin:4px 0 10px}
+.run p{font-size:15.5px;margin:0}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.person{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.person img{width:116px;height:116px;object-fit:cover;border-radius:50%;border:5px solid var(--c)}
+.person h3{color:var(--head);font-family:Fraunces,serif;font-weight:800;font-size:26px}
+.role{font:600 15px Jost,sans-serif;color:var(--accent);margin:4px 0 10px}
+.person p{font-size:15.5px;margin:0}
+.done{background:var(--earth);color:var(--cream)}
+.done h2{color:var(--cream)}
+.done .lede{color:#d9ccb0}
+.timeline{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.timeline li{background:rgba(255,255,255,.06);border:1px solid rgba(236,226,198,.18);border-radius:16px;padding:22px 22px 20px}
+.timeline .tag{display:inline-block;font:600 13px Jost,sans-serif;padding:3px 10px;border-radius:999px;background:var(--c);color:#fff;margin-bottom:10px}
+.timeline h3{color:var(--cream);font-family:Fraunces,serif;font-weight:800;font-size:24px;margin-bottom:8px}
+.timeline p{color:#e2d6bb;font-size:15.5px;margin:0}
+.timeline .who{display:block;margin-top:12px;font:500 14px Jost,sans-serif;color:var(--mist)}
+.mapfig{margin:32px 0 28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.mapfig a{display:block}
+.loops{display:grid;gap:10px}
+.loop{display:grid;grid-template-columns:110px minmax(0,1fr) 190px;gap:16px;align-items:center}
+.loop b{font:600 17px Jost,sans-serif}
+.loop .bar{height:16px;border-radius:999px;background:var(--c)}
+.loop .bar span{display:block;height:100%}
+.loop .meta{font-size:14.5px;color:var(--soft)}
+.loop .meta strong{color:var(--ink);white-space:nowrap}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.next div{border-left:4px solid var(--c);padding:2px 0 2px 16px}
+.next b{font:600 18px Jost,sans-serif;color:var(--head);display:block;margin-bottom:4px}
+.next p{font-size:15px;margin:0;color:var(--soft)}
+.join{background:var(--rust);color:#fff;text-align:left}
+.join h2{color:#fff}
+.join p{color:#fbe9df;font-size:18px}
+.join .btn{background:#fff;color:var(--rust);border-color:#fff}
+.join .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+footer{background:#2a1614;color:#d9ccb0;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer b{font:600 16px Jost,sans-serif;color:var(--cream);display:block;margin-bottom:6px}
+footer a{color:var(--mist)}
+footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.runs,.next{grid-template-columns:minmax(0,1fr)}.people,.timeline{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.ack .wrap,.vp,.vf,.pillars{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px}.person img{width:96px;height:96px;border-width:4px}.loop{grid-template-columns:84px minmax(0,1fr)}.loop .meta{grid-column:1/-1;margin-top:-4px}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:640px}}
+@media(prefers-reduced-motion:no-preference){.ridges path{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="draft">Draft for committee review · December 2026</div>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Gariwerd Trail Running</a>
+  <div class="links"><a href="#about">About</a><a href="#purpose">Purpose</a><a href="#runs">Runs</a><a href="#committee">Committee</a><a href="#projects">Projects</a><a href="#map">Trail map</a></div>
+  <a class="btn" href="#join" style="min-height:40px;padding:0 18px;font-size:15px">Join a run</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img class="photo" src="img/hero.jpg" alt="A trail runner silhouetted on sandstone at sunrise above a sea of cloud in Gariwerd">
+  <div class="copy">
+    <h1>Gariwerd Trail Running</h1>
+    <p>Your connection to the spectacular, world-class trail running in Gariwerd (the Grampians National Park), curated by super welcoming local runners.</p>
+    <div class="ctas"><a class="btn" href="#runs">Run with us on Friday</a><a class="btn ghost" href="#purpose">What we stand for</a></div>
+  </div>
+  <svg class="ridges" id="ridges" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+
+<section class="band ack" aria-labelledby="ack-h"><div class="wrap">
+  <h2 id="ack-h">Acknowledgement of Country</h2>
+  <p>Gariwerd Trail Running acknowledges the Djab Wurrung and Jardwadjali as the Traditional Owners and original custodians of Gariwerd, including their unique ability to care for Country and deep spiritual connection to it. We honour Elders past, present and emerging, whose knowledge and wisdom has ensured the continuation of culture and traditional practices.</p>
+</div></section>
+
+<section class="band" id="about"><div class="wrap split">
+  <div>
+    <h2>A platform for trail running in Gariwerd</h2>
+    <p class="lede" style="margin-top:18px">Gariwerd has an uninterrupted network of single-track with facilities spread throughout, surrounded by incredible beauty. We help locals and visitors get out and enjoy it.</p>
+    <p>Gariwerd Trail Running (GTR) is an incorporated not-for-profit, run by volunteers who live here. That lets us steer the growth of both the local and the visiting trail running community in a consistent, sustainable way.</p>
+  </div>
+  <ul class="connect">
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 L10 10 L15 17 L19 12 L26 22 Z" fill="#77a8a6"/><path d="M10 10 L15 17 L12 22 L2 22 Z" fill="#2b5966"/></svg><div><b>Connecting with Country</b>We educate and foster connection to the surrounding environment, and appreciation for the cultural significance of the area.</div></li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="14" r="7" fill="#c87533"/><circle cx="18" cy="14" r="7" fill="#b5432c" opacity=".85"/></svg><div><b>Connecting people</b>We build community connection while having a positive influence on mental and physical health.</div></li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20 C9 6, 19 6, 25 20" fill="none" stroke="#3f8199" stroke-width="3" stroke-linecap="round"/><circle cx="3" cy="20" r="3" fill="#6d2222"/><circle cx="25" cy="20" r="3" fill="#6d2222"/></svg><div><b>Connecting visitors and locals</b>We link visiting and local runners, and encourage trail running trips outside the busy event weekends.</div></li>
+  </ul>
+</div></section>
+
+<section class="band purpose" id="purpose"><div class="wrap">
+  <h2>Our vision, purpose and strategy</h2>
+  <div class="vp">
+    <div><small>Vision</small><blockquote>A thriving community of local and visiting trail runners, creating a vibrant atmosphere year-round, built on respect for each other and the surrounding environment.</blockquote></div>
+    <div><small>Purpose</small><blockquote>To proactively steer the growth of trail running in Gariwerd, ensuring the best outcomes for the wider community.</blockquote></div>
+  </div>
+  <div class="pillars" id="pillars"></div>
+  <div class="vf">
+    <div><small style="font:600 16px Jost,sans-serif;opacity:.85">Our values</small><div class="chips"><span>Environmental stewardship</span><span>Cultural awareness</span><span>Mental wellbeing</span><span>Safety &amp; inclusivity</span></div></div>
+    <div><small style="font:600 16px Jost,sans-serif;opacity:.85">Our foundation</small><div class="chips"><span>Sustainable structure</span><span>Financial viability</span><span>Marketing &amp; reach</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="runs"><div class="wrap">
+  <h2>Come for a run</h2>
+  <p class="lede" style="margin-top:16px">No membership, no fees. Check our Instagram for this week's start time and place, then just turn up.</p>
+  <div class="runs">
+    <div class="run" style="--c:var(--teal)"><div class="when">Every Friday morning · Halls Gap or nearby</div><h3>The Friday run</h3><p>Our regular weekly run is for everyone, whatever your pace or trail experience. It's how most of the committee started.</p></div>
+    <div class="run" style="--c:var(--ochre)"><div class="when">Some weekends · further afield</div><h3>The specials board</h3><p>Bigger days out that may need an intermediate or advanced trail background. Send us a DM ahead of time and we'll sort out the logistics.</p></div>
+    <div class="run" style="--c:var(--rust)"><div class="when">Any day · on your own</div><h3>Explore by yourself</h3><p>Our feed has runs from entry-level to super-challenging, and the trail map below shows the loops from Halls Gap. Enjoy, be safe, and please look after the trails.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="committee" style="padding-top:0"><div class="wrap">
+  <h2>Meet the committee</h2>
+  <p class="lede" style="margin-top:16px">GTR is run by four local volunteers, with help from our associate members who lead runs and share their knowledge.</p>
+  <div class="people" id="people"></div>
+</div></section>
+
+<section class="band done" id="projects"><div class="wrap">
+  <h2>What we've delivered</h2>
+  <p class="lede" style="margin-top:16px">Volunteer projects that grow trail running in Gariwerd and keep GTR running smoothly.</p>
+  <ol class="timeline" id="done"></ol>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <h2>The trail network from Halls Gap</h2>
+  <p class="lede" style="margin-top:16px">Our subway-style map shows how the trails link up, from a short loop up Chatauqua Peak to the 33 km Mt Rosea circuit. Designed by trail runners, for trail runners. Tap the map to see it full size.</p>
+  <figure class="mapfig"><a href="img/trail-map.jpg" target="_blank" rel="noopener"><img src="img/trail-map.jpg" alt="Subway-style map of the trail running network from Halls Gap, showing six colour-coded loops and their distances" loading="lazy"></a></figure>
+  <p style="margin:-8px 0 28px"><a class="btn" href="https://claude.ai/artifact/BHGAyLyR5VU2VRb4kgc3bW" target="_blank" rel="noopener">Plan your own route</a></p>
+  <div class="loops" id="loops"></div>
+  <p style="font-size:14px;color:var(--soft);margin-top:16px">Distances from Cherub Grave. Map is not to scale, place names are not official, and terrain ratings are based on feel. Pick up any rubbish, don't feed the animals, and be kind and respectful: the trails are for everyone.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What's underway</h2>
+  <div class="next" id="next"></div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+  <h2>Run with us</h2>
+  <p style="margin-top:16px">Come along on a Friday, follow us for upcoming runs, or put your hand up as an associate member. Five of our projects are looking for someone to lead them.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="https://www.instagram.com/gariwerd_trail_running/" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn ghost" href="https://open.spotify.com/episode/4UGdBBjhpNakRMAnBJEclD" target="_blank" rel="noopener">Listen to the podcast</a></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img class="scene" src="img/logo-scene.jpg" alt="Gariwerd Trail Running logo: layered mountain ridgelines" loading="lazy"><p style="margin:0">Gariwerd Trail Running Inc. · A0124344C<br>An incorporated not-for-profit association based in Halls Gap, Victoria.</p></div>
+  <div><b>Find us</b><a href="https://www.instagram.com/gariwerd_trail_running/" target="_blank" rel="noopener">Instagram @gariwerd_trail_running</a><br><a href="https://open.spotify.com/episode/4UGdBBjhpNakRMAnBJEclD" target="_blank" rel="noopener">GTR Podcast on Spotify</a></div>
+  <div><b>On this page</b><a href="#purpose">Vision &amp; purpose</a><br><a href="#committee">Committee</a><br><a href="#projects">Projects</a><br><a href="#map">Trail map</a></div>
+</div></footer>
+
+<script>
+{
+const C=['#a9c4c0','#77a8a6','#3f8199','#c87533','#b5432c','#6d2222','#3e1c1c'];
+const ridge=(seed,base,amp,w=1200)=>{let s=seed,p=[];const r=()=>(s=s*16807%2147483647)/2147483647;r();let y=base;const st=w/20;for(let x=0;x<=w+st;x+=st){y+=(r()-.5)*amp*1.6;y+=(base-y)*.35;p.push([x,y])}let d='M0,200 L0,'+p[0][1].toFixed(1);for(let i=1;i<p.length;i++){const mx=(p[i-1][0]+p[i][0])/2,my=(p[i-1][1]+p[i][1])/2;d+=` Q${p[i-1][0]},${p[i-1][1].toFixed(1)} ${mx},${my.toFixed(1)}`}return d+' L'+w+',200 Z'};
+const rs=document.getElementById('ridges');
+const bandBg=getComputedStyle(document.querySelector('.ack')).backgroundColor;
+rs.innerHTML=C.slice(0,6).map((c,i)=>`<path d="${ridge(7+i*13,40+i*24,26)}" fill="${c}" style="animation-delay:${i*.08}s"/>`).join('')+`<path d="${ridge(91,170,10)}" fill="${bandBg}"/>`;
+
+const pillars=[
+ ['Engagement','Engage and inspire runners with the world-class Gariwerd trails','An uninterrupted network of single-track with facilities throughout, surrounded by incredible beauty, sets us apart and gives us ways to reach runners.'],
+ ['Connection','Create the connection of visitors and locals','Visitors with locals, locals with trail running, all runners with our values. We remove barriers so online followers become Gariwerd trail runners.'],
+ ['Partnerships','Aligned partnerships which amplify the capacity for growth','Where values align, we form partnerships that benefit the community and our financial viability. Our credibility is an asset we protect.'],
+ ['Destination','Establish Gariwerd as the ultimate trail running destination','Trail running will grow strongly over the next decade. Gariwerd has everything to attract runners every day of the year, not just on event weekends.']];
+document.getElementById('pillars').innerHTML=pillars.map((p,i)=>`<div class="pillar"><svg viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="54" fill="${C[i+2]}" opacity=".25"/><path d="${ridge(3+i*31,30,22,300).replace('200','54').replace(/,200 Z$/,',54 Z')}" fill="${C[i+2]}"/></svg><h3>${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p></div>`).join('');
+
+const people=[
+ ['Kelly Boladeras','','kelly.jpg','#b5432c',"Trail running is my new passion. You can't wipe the smile off my face when I'm flowing downhill through the forest. I joined the committee to build an inclusive community for locals and visitors through our weekly runs. This supportive group gave me the confidence to tackle the GPT100! My favourite local loop is the beautiful Chatauqua Peak from Halls Gap."],
+ ['Pat Drum','','pat.jpg','#3f8199',"It's a real privilege to live here and I'm passionate about helping others experience this place. Gariwerd has an incredible network of technical trails among stunning landscapes. My focus on the committee is the user experience, ensuring GTR is easy and enjoyable to engage with. A solo winter run down Redmans Bluff a few years back is still my best running memory ever!"],
+ ['Gwyn Harmer','','gwyn.jpg','#77a8a6',"I have a deep connection to Gariwerd. Though I'm not a “runner”, I show up for the challenge and the physical and mental benefits of moving on Country. I joined the committee to focus on stewardship and facilitate respectful trail use for locals and visitors. Having this support network is a game changer! My benchmark trail is the iconic Chatauqua Peak."],
+ ['Sarah Longcor','','sarah.jpg','#c87533',"Southern Gariwerd is my home, and I love running here to connect with nature and the landscape. Focused on building fitness and confidence in my own running, I truly believe that trail running is for everyone, no matter your experience or ability. I aim to help more women feel welcome and safe on the trails that we are privileged to enjoy."]];
+document.getElementById('people').innerHTML=people.map(p=>`<article class="person" style="--c:${p[3]}"><img src="img/${p[2]}" alt="${p[0]}"><div><h3 style="margin-bottom:10px">${p[0]}</h3><p>${p[4]}</p></div></article>`).join('');
+
+const done=[
+ ['Community','#3f8199','The GTR Podcast','We set up our own podcast: conversations with local and visiting runners about the people, trails and events of Gariwerd. It is now a regular part of how we reach runners.','Led by Pat'],
+ ['Merch','#c87533','GTR running caps and buffs','Two limited series of GTR running caps, followed by buffs. They put the GTR brand on the trails and help fund our projects.','Caps series 2 led by Sander'],
+ ['Community','#b5432c','Trail running discussion panels','Panel discussions on trail running in Gariwerd, including one at Run the Gap, sharing local knowledge with runners new to the area.','Led by Kelly'],
+ ['Strategy','#77a8a6','Our strategic charter','A strategy workshop led to a one-page charter setting out our vision, purpose, four strategic pillars and values. It guides every project we take on.','Led by Pat']];
+document.getElementById('done').innerHTML=done.map(d=>`<li style="--c:${d[1]}"><span class="tag">${d[0]}</span><h3>${d[2]}</h3><p>${d[3]}</p><span class="who">${d[4]}</span></li>`).join('');
+
+const loops=[['Chatauqua','#0f8a8a',5.2,198,'Short, but watch your step'],['Pinnacle','#c9b800',7.8,514,'Clockwise for up the stairs'],['Boronia','#f07c12',12.9,415,'Techy closer to the peak'],['Sundial','#a0620f',16.6,710,'Loose rocks up from Bellfield'],['Boroka','#b0168f',18.4,776,'Steep & wild, plus 4 km of road'],['Rosea','#cf2027',33.2,1375,'Mix of mountain and management track']];
+document.getElementById('loops').innerHTML=loops.map(l=>`<div class="loop"><b>${l[0]}</b><div class="bar" style="--c:${l[1]};width:${(l[2]/33.2*100).toFixed(1)}%"></div><div class="meta"><strong>${l[2]} km · ${l[3].toLocaleString()} m</strong><br>${l[4]}</div></div>`).join('');
+
+const next=[['#c87533','GTR South','A regular run within 15 minutes of Dunkeld, in the spirit of GTR Friday, so all of Gariwerd is represented.'],['#3f8199','Podcast: women’s takeover','A new episode with Kelly, Nicole, Katja and Kayla, bringing women’s perspectives and experiences to the podcast.'],['#77a8a6','Trail usage data','Using Strava Metro and event data to count how many people really run here, for funding and partner discussions.']];
+document.getElementById('next').innerHTML=next.map(n=>`<div style="--c:${n[0]}"><b>${n[1]}</b><p>${n[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

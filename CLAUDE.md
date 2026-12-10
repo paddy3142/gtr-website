@@ -1,0 +1,2 @@
+- Set headings in Fraunces, names and labels in Jost, and body text in Inter.
+- Use a cream ground, deep teal ink, and ochre or rust accents for the page colours.

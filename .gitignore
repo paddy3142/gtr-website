@@ -1,0 +1,14 @@
+# Old backup copies (git history replaces these)
+*.backup*.html
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+
+# GPX tool build output
+site/gpx-tools/bin/
+site/gpx-tools/obj/
+*.exe
+*.dll
