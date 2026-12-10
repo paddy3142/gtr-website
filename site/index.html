@@ -196,8 +196,8 @@ footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
 
 <section class="band" id="map"><div class="wrap">
   <h2>The trail network from Halls Gap</h2>
-  <p class="lede" style="margin-top:16px">Our subway-style map shows how the trails link up, from a short loop up Chatauqua Peak to the 33 km Mt Rosea circuit. Designed by trail runners, for trail runners. Tap the map to see it full size.</p>
-  <figure class="mapfig"><a href="img/trail-map.jpg" target="_blank" rel="noopener"><img src="img/trail-map.jpg" alt="Subway-style map of the trail running network from Halls Gap, showing six colour-coded loops and their distances" loading="lazy"></a></figure>
+  <p class="lede" style="margin-top:16px">Our subway-style map shows how the trails link up, from a short loop up Chatauqua Peak to the 34 km Mt Rosea circuit. Designed by trail runners, for trail runners. Tap the map to see it full size.</p>
+  <figure class="mapfig"><a href="img/trail-map.webp" target="_blank" rel="noopener"><img src="img/trail-map.webp" alt="Subway-style map of the trail running network from Halls Gap, showing six colour-coded loops and their distances" loading="lazy"></a></figure>
   <p style="margin:-8px 0 28px"><a class="btn" href="https://claude.ai/artifact/BHGAyLyR5VU2VRb4kgc3bW" target="_blank" rel="noopener">Plan your own route</a></p>
   <div class="loops" id="loops"></div>
   <p style="font-size:14px;color:var(--soft);margin-top:16px">Distances from Cherub Grave. Map is not to scale, place names are not official, and terrain ratings are based on feel. Pick up any rubbish, don't feed the animals, and be kind and respectful: the trails are for everyone.</p>
@@ -249,8 +249,10 @@ const done=[
  ['Strategy','#77a8a6','Our strategic charter','A strategy workshop led to a one-page charter setting out our vision, purpose, four strategic pillars and values. It guides every project we take on.','Led by Pat']];
 document.getElementById('done').innerHTML=done.map(d=>`<li style="--c:${d[1]}"><span class="tag">${d[0]}</span><h3>${d[2]}</h3><p>${d[3]}</p><span class="who">${d[4]}</span></li>`).join('');
 
-const loops=[['Chatauqua','#0f8a8a',5.2,198,'Short, but watch your step'],['Pinnacle','#c9b800',7.8,514,'Clockwise for up the stairs'],['Boronia','#f07c12',12.9,415,'Techy closer to the peak'],['Sundial','#a0620f',16.6,710,'Loose rocks up from Bellfield'],['Boroka','#b0168f',18.4,776,'Steep & wild, plus 4 km of road'],['Rosea','#cf2027',33.2,1375,'Mix of mountain and management track']];
-document.getElementById('loops').innerHTML=loops.map(l=>`<div class="loop"><b>${l[0]}</b><div class="bar" style="--c:${l[1]};width:${(l[2]/33.2*100).toFixed(1)}%"></div><div class="meta"><strong>${l[2]} km · ${l[3].toLocaleString()} m</strong><br>${l[4]}</div></div>`).join('');
+// Distances, climbs and colours match img/trail-map.webp (distances from Cherub Grave)
+const loops=[['Chatauqua','#9b2c2c',5.5,212,'Short, but watch your step'],['Pinnacle','#cc3b2a',7.6,506,'Clockwise for up the stairs'],['Boronia','#3e7f96',13.0,419,'Techy closer to the peak'],['Sundial','#3d1c20',16.6,711,'Loose rocks up from Bellfield'],['Boroka','#9fc2ba',17.5,795,'Steep & wild, plus 4 km of road'],['Rosea','#e5743a',33.7,1390,'Mix of mountain and management track']];
+const maxKm=Math.max(...loops.map(l=>l[2]));
+document.getElementById('loops').innerHTML=loops.map(l=>`<div class="loop"><b>${l[0]}</b><div class="bar" style="--c:${l[1]};width:${(l[2]/maxKm*100).toFixed(1)}%"></div><div class="meta"><strong>${l[2].toFixed(1)} km · ${l[3].toLocaleString()} m</strong><br>${l[4]}</div></div>`).join('');
 
 const next=[['#c87533','GTR South','A regular run within 15 minutes of Dunkeld, in the spirit of GTR Friday, so all of Gariwerd is represented.'],['#3f8199','Podcast: women’s takeover','A new episode with Kelly, Nicole, Katja and Kayla, bringing women’s perspectives and experiences to the podcast.'],['#77a8a6','Trail usage data','Using Strava Metro and event data to count how many people really run here, for funding and partner discussions.']];
 document.getElementById('next').innerHTML=next.map(n=>`<div style="--c:${n[0]}"><b>${n[1]}</b><p>${n[2]}</p></div>`).join('');
