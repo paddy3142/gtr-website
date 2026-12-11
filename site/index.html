@@ -44,8 +44,9 @@ nav .links a:hover{color:var(--accent)}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn:hover{filter:brightness(1.1)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
-.hero{position:relative;min-height:min(92svh,860px);display:grid;align-content:start;color:#fff;background:#3a2a22;overflow:hidden}
+.hero{position:relative;min-height:min(92svh,1000px);display:grid;align-content:start;color:#fff;background:#3a2a22;overflow:hidden}
 .hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 64%}
+.hero img.photo-blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;object-position:50% 75%;filter:blur(28px) brightness(.9)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,18,.62) 0%,rgba(25,20,18,.4) 40%,transparent 72%);z-index:1}
 .hero .copy{position:relative;z-index:2;padding:clamp(40px,8vw,110px) max(5vw,16px) 0;max-width:780px}
 .hero h1{font-size:clamp(48px,8vw,92px);color:#fff}
@@ -108,7 +109,7 @@ footer b{font:600 16px Jost,sans-serif;color:var(--cream);display:block;margin-b
 footer a{color:var(--mist)}
 footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
 @media(max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.runs{grid-template-columns:minmax(0,1fr)}.people,.timeline{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){nav .links{display:none}.ack .wrap,.vp,.vf,.pillars{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px}.person img{width:96px;height:96px;border-width:4px}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:640px}}
+@media(max-width:600px){nav .links{display:none}.ack .wrap,.vp,.vf,.pillars{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px}.person img{width:96px;height:96px;border-width:4px}footer .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:max(640px,88svh)}}
 @media(prefers-reduced-motion:no-preference){.ridges path{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
 </style>
 </head>
@@ -121,6 +122,7 @@ footer .scene{border-radius:10px;width:220px;margin-bottom:12px}
 </div></nav>
 
 <header class="hero" id="top">
+  <img class="photo-blur" src="img/hero.jpg" alt="" aria-hidden="true">
   <img class="photo" src="img/hero.jpg" alt="A trail runner in an orange top running along a rocky ridge towards a mountain at sunset in Gariwerd">
   <div class="copy">
     <h1>Gariwerd Trail Running</h1>
@@ -209,6 +211,26 @@ const ridge=(seed,base,amp,w=1200)=>{let s=seed,p=[];const r=()=>(s=s*16807%2147
 const rs=document.getElementById('ridges');
 const bandBg=getComputedStyle(document.querySelector('.ack')).backgroundColor;
 rs.innerHTML=C.slice(0,6).map((c,i)=>`<path d="${ridge(7+i*13,40+i*24,26)}" fill="${c}" style="animation-delay:${i*.08}s"/>`).join('')+`<path d="${ridge(91,170,10)}" fill="${bandBg}"/>`;
+
+// Hero framing: keep the runner's feet just above the ridgeline band on every screen,
+// and let taller screens reveal more of the sky and peaks above.
+const hero=document.querySelector('.hero'),photo=hero.querySelector('img.photo');
+const FEET=.935,FEET_X=.59,HEAD=.615; // lowest shoe and top of head, as fractions of the photo
+const frameHero=()=>{
+  const iw=photo.naturalWidth,ih=photo.naturalHeight;if(!iw)return;
+  const W=hero.clientWidth,H=hero.clientHeight,RH=rs.getBoundingClientRect().height;
+  const feetY=H-RH-8,lift=RH*.5; // the band fully covers its lower half, so the photo may stop there
+  // Fill the width if we can, but never so large that the runner's head goes off the top;
+  // any side gap is filled by the blurred copy behind.
+  const maxH=(feetY-24)/(FEET-HEAD);
+  const h=Math.max(Math.min(W*ih/iw,maxH),H-lift,(RH+8-lift)/(1-FEET));
+  const w=h*iw/ih,top=Math.min(0,feetY-FEET*h);
+  const left=Math.min(Math.max(0,W-w),Math.max(Math.min(0,W-w),W*.58-FEET_X*w));
+  const fade=w<W-1?'linear-gradient(90deg,transparent,#000 80px,#000 calc(100% - 80px),transparent)':'';
+  Object.assign(photo.style,{inset:'auto',left:left+'px',top:top+'px',width:w+'px',height:h+'px',maxWidth:'none',objectFit:'cover',maskImage:fade,webkitMaskImage:fade});
+};
+photo.complete?frameHero():photo.addEventListener('load',frameHero);
+new ResizeObserver(frameHero).observe(hero);
 
 const pillars=[
  ['Engagement','Engage and inspire runners with the world-class Gariwerd trails','An uninterrupted network of single-track with facilities throughout, surrounded by incredible beauty, sets us apart and gives us ways to reach runners.'],
