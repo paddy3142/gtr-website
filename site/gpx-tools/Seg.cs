@@ -22,22 +22,32 @@ public static class Seg {
 
   public class Res { public string A,B; public double MapKm,Km,Up,Down; public string Track; public List<double[]> Pts; public double Ratio; }
   public static Res Find(string a,string b,double mapKm){
-    var A=St[a]; var B=St[b]; Res best=null; double bestScore=1e9;
+    var A=St[a]; var B=St[b]; double bestScore=1e9; int bt=-1,bi=-1,bj=-1;
     for(int ti=0;ti<Net.T.Count;ti++){
       var t=Net.T[ti]; var na=NearIdx(t,A[0],A[1],35); var nb=NearIdx(t,B[0],B[1],35); if(na.Count==0||nb.Count==0) continue;
-      // reduce to cluster representatives: local minima of distance
       foreach(int i in na) foreach(int j in nb){
         if(i==j) continue; double len=Math.Abs(t[j].D-t[i].D)/1000; if(len<0.02) continue; double ratio=len/Math.Max(mapKm,0.05);
         if(ratio<0.45||ratio>2.2) continue;
         double score=Math.Abs(Math.Log(ratio)) + (Gpx.Dist(A[0],A[1],t[i].Lat,t[i].Lon)+Gpx.Dist(B[0],B[1],t[j].Lat,t[j].Lon))/400.0;
-        if(score<bestScore){ bestScore=score; var pts=new List<double[]>(); var sub=new List<Pt>();
-          if(i<j) for(int k=i;k<=j;k++) sub.Add(t[k]); else for(int k=i;k>=j;k--) sub.Add(t[k]);
-          double up=0,dn=0,prev=Sm(sub,0); for(int k=1;k<sub.Count;k++){ double c=Sm(sub,k); if(c>prev) up+=c-prev; else dn+=prev-c; prev=c; }
-          best=new Res{A=a,B=b,MapKm=mapKm,Km=len,Up=up,Down=dn,Track=Net.Names[ti],Ratio=ratio,Pts=Rdp(sub,3.0)}; }
+        if(score<bestScore){ bestScore=score; bt=ti; bi=i; bj=j; }
       }
     }
-    return best;
+    if(bt<0) return null;
+    // the score favours the right length over closeness, so the chosen ends can sit up to 35 m from the stations:
+    // move each end to the nearest track point close by, then end the line exactly on the station
+    var tr=Net.T[bt]; int ci=Closest(tr,bi,A), cj=Closest(tr,bj,B);
+    // keep the snapped ends only if they do not change which stretch of track is used (a loop track passes its start twice)
+    if(ci!=cj && Math.Abs(Math.Abs(tr[cj].D-tr[ci].D)-Math.Abs(tr[bj].D-tr[bi].D))<80 && (ci<cj)==(bi<bj)){ bi=ci; bj=cj; }
+    // copies: Cum below must not rewrite the shared track's distances
+    var sub=new List<Pt>(); if(bi<bj) for(int k=bi;k<=bj;k++) sub.Add(new Pt(tr[k].Lat,tr[k].Lon,tr[k].Ele)); else for(int k=bi;k>=bj;k--) sub.Add(new Pt(tr[k].Lat,tr[k].Lon,tr[k].Ele));
+    sub[0]=new Pt(A[0],A[1],sub[0].Ele); sub[sub.Count-1]=new Pt(B[0],B[1],sub[sub.Count-1].Ele); Gpx.Cum(sub);
+    double up=0,dn=0,prev=Sm(sub,0); for(int k=1;k<sub.Count;k++){ double c=Sm(sub,k); if(c>prev) up+=c-prev; else dn+=prev-c; prev=c; }
+    double km=sub[sub.Count-1].D/1000;
+    return new Res{A=a,B=b,MapKm=mapKm,Km=km,Up=up,Down=dn,Track=Net.Names[bt],Ratio=km/Math.Max(mapKm,0.05),Pts=Rdp(sub,3.0)};
   }
+  // nearest track point to station s within 40 points (about 320 m) of index i
+  static int Closest(List<Pt> t,int i,double[] s){ int best=i; double bd=1e18;
+    for(int k=Math.Max(0,i-40);k<=Math.Min(t.Count-1,i+40);k++){ double d=Gpx.Dist(s[0],s[1],t[k].Lat,t[k].Lon); if(d<bd){bd=d;best=k;} } return best; }
   static double Sm(List<Pt> l,int i){ double s=0;int n=0; for(int k=Math.Max(0,i-4);k<=Math.Min(l.Count-1,i+4);k++){s+=l[k].Ele;n++;} return s/n; }
   static List<double[]> Rdp(List<Pt> l,double tol){
     var keep=new bool[l.Count]; keep[0]=keep[l.Count-1]=true; var st=new Stack<int[]>(); st.Push(new[]{0,l.Count-1});

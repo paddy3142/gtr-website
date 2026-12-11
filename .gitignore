@@ -12,3 +12,8 @@ site/gpx-tools/bin/
 site/gpx-tools/obj/
 *.exe
 *.dll
+
+# OSM extract cached by osm-paths.py
+site/gpx-tools/osm-cache.json
+# temporary OSM debug overlay
+site/gpx-tools/debug/

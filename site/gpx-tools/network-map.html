@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTR trail network on OpenStreetMap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Jost:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;font-family:Inter,sans-serif;background:#f6f0e3;color:#123c43}
+#map{position:absolute;inset:0 0 0 250px}
+aside{position:absolute;top:0;left:0;bottom:0;width:250px;box-sizing:border-box;padding:16px;overflow:auto;border-right:1px solid #d9cdb3}
+h1{font-family:Fraunces,serif;font-size:20px;margin:0 0 6px}
+p{font-size:13px;line-height:1.45;margin:0 0 10px}
+.lg{font-family:Jost,sans-serif;font-size:13px;display:flex;align-items:center;gap:8px;margin:3px 0;cursor:pointer}
+.lg i{display:inline-block;width:26px;height:5px;border-radius:3px}
+.lg.off{opacity:.35}
+label{font-family:Jost,sans-serif;font-size:13px;display:block;margin:4px 0}
+h2{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b5662c;margin:16px 0 6px}
+.leaflet-popup-content{font-family:Inter,sans-serif;font-size:13px}
+.leaflet-popup-content b{font-family:Jost,sans-serif}
+.vtx{width:6px;height:6px;border-radius:50%;background:#fff;border:1.5px solid #123c43;box-sizing:border-box}
+@media(max-width:560px){aside{position:static;width:auto;height:auto;border:0}#map{position:relative;inset:auto;height:75vh}}
+</style></head><body>
+<aside>
+<h1>GTR trail network</h1>
+<p>Each GPX track from <code>gpx-tools/network.json</code> drawn over OpenStreetMap. Click a line for its stations, distance and climb.</p>
+<h2>Loops</h2><div id="legend"></div>
+<h2>Display</h2>
+<label><input type="checkbox" id="vtx"> Show GPX points</label>
+<label><input type="checkbox" id="lbl" checked> Station labels (from zoom 14)</label>
+<h2>Totals</h2><p id="tot"></p>
+</aside>
+<div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+fetch('network.json',{cache:'no-store'}).then(r=>r.json()).then(NET=>{
+const NAMES={cg:'Cherub Grave',bot:'Botanic Gardens',rec:'Recreation Reserve',clem:'Clematis Falls',sad:'Chatauqua Saddle',peak:'Chatauqua Peak',bul:'Bullaces Glen',ven:'Venus Baths',spl:'Splitters Falls',won:'Wonderland carpark',tur:'Turret Falls',pin:'The Pinnacle',gg:'Grampians Gardens',sdc:'Sundial carpark',sdp:'Sundial Peak',bel:'Lake Bellfield',dam:'Dam Wall',bra:'Brambuk',hg:'Budja Budja Trailhead',del:"Delley's Bridge",tan:'Tandara Rd Footbridge',bmf:'Boomerang Field',bor:'Boronia Peak',bh:'Borough Huts',rrt:'Redman Rd Trailhead',dials:'The Dials',rmb:'Redmans Bluff',duw:'Duwul (Mt William CP)',rosl:'Mt Rosea Lookout',rosc:'Mt Rosea carpark',rnd:'Wonderland Rd Roundabout',bka:'Boroka Lookout',mds:'Mt Difficult Rd (south)',wl:'Werdug Lookout',wh:'Werdug Hiker Camp',mdn:'Mt Difficult Rd (north)'};
+// line colours and notes, as in trail-map.html
+const T='#9b1d24',Y='#d8392b',O='#3f8197',B='#3f1d19',P='#7fae9c',R='#e8743b',G='#8a8a8a';
+const LOOP={[T]:'Chatauqua',[Y]:'Pinnacle',[O]:'Boronia',[B]:'Sundial',[P]:'Boroka',[R]:'Rosea',[G]:'Other trails'};
+const C={'cg|bot':T,'bot|rec':T,'rec|j1':T,'j1|j2':T,'j2|clem':T,'j2|sad':T,'sad|peak':T,'sad|bul':T,'j5|bot':T,'j5|j6':T,'j6|ven':G,'j5|bul':T,
+'cg|j7':Y,'j7|j6':Y,'j6|j8':Y,'j8|j9':Y,'j9|spl':G,'j9|won':Y,'won|tur':G,'won|j10':Y,'j10|pin':Y,'pin|cg':Y,'j10|gg':G,'gg|j11':G,
+'sdc|j11':B,'j11|pin':B,'sdc|j12':B,'j12|j13':B,'sdp|j13':B,'j13|bel':B,'bel|bra':G,'bra|j14':G,'j14|hg':G,'hg|del':G,'bel|dam':G,'hg|cg':G,'j14|tan':G,'bmf|tan':G,'tan|jx':R,
+'bra|bmf':O,'bmf|jx':O,'bmf|j16':G,'jx|j15':O,'j15|bor':O,'j15|del':O,'j1|del':O,'jx|j16':R,'j16|j17':R,'j17|j18':R,'j18|bh':R,'j18|rrt':G,'rrt|dials':G,'dials|rmb':G,'rmb|duw':G,'bh|rosl':R,'rosl|rosc':R,'rosc|j12':R,
+'j8|rnd':P,'rnd|bka':P,'bka|mds':P,'mds|sad':P,'mds|wl':G,'wl|wh':G,'wh|mdn':G};
+const NOTE={'bel|bra':'Shared bike/walking path','bra|j14':'Shared bike/walking path','j14|hg':'Shared bike/walking path','hg|del':'Shared bike/walking path','j14|tan':'Shared bike/walking path',
+'bmf|j16':'No marked trail (through clearing)','j1|del':'No marked trail (via Buckler Rd)','bka|mds':'Mt Difficult Rd (gravel road)'};
+const nm=k=>NAMES[k]||'junction '+k;
+
+const map=L.map('map');
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)'});
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'});
+L.control.layers({'OpenStreetMap':osm,'OpenTopoMap':topo,'Satellite (Esri)':sat}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+
+const groups={},vtx=L.layerGroup(),all=[];let km=0,up=0;
+NET.seg.forEach(s=>{const k=s.a+'|'+s.b,c=C[k]||G,note=NOTE[k]||'',ll=s.p.map(q=>[q[0],q[1]]);km+=s.km;up+=s.up;all.push(...ll);
+  const g=groups[c]=groups[c]||L.layerGroup().addTo(map);
+  const html=`<b>${nm(s.a)} → ${nm(s.b)}</b><br>${s.km.toFixed(2)} km · ↑${Math.round(s.up)} m ↓${Math.round(s.dn)} m<br>${LOOP[c]} · ${s.p.length} GPX points${note?'<br><i>'+note+'</i>':''}<br><small>${k}</small>`;
+  L.polyline(ll,{color:'#fff',weight:8,opacity:.8}).addTo(g);
+  const pl=L.polyline(ll,{color:c,weight:4.5,dashArray:note?'6 7':null}).bindPopup(html).addTo(g);
+  pl.on('mouseover',()=>pl.setStyle({weight:8})).on('mouseout',()=>pl.setStyle({weight:4.5}));
+  ll.forEach(p=>L.marker(p,{icon:L.divIcon({className:'',html:'<div class="vtx"></div>',iconSize:[6,6]}),interactive:false}).addTo(vtx))});
+
+const st=L.layerGroup().addTo(map),lbls=[];
+Object.entries(NET.st).forEach(([k,p])=>{const named=!!NAMES[k];
+  const m=L.circleMarker(p,{radius:named?6:3.5,color:'#123c43',weight:2,fillColor:named?'#fff':'#123c43',fillOpacity:1}).bindPopup(`<b>${nm(k)}</b><br>${p[0].toFixed(5)}, ${p[1].toFixed(5)}<br><small>${k}</small>`).addTo(st);
+  if(named){m.bindTooltip(NAMES[k],{permanent:true,direction:'right',offset:[6,0]});lbls.push(m)}});
+
+document.getElementById('legend').innerHTML=Object.entries(LOOP).map(([c,n])=>`<div class="lg" data-c="${c}"><i style="background:${c}"></i>${n}</div>`).join('')
+  +`<div class="lg" style="cursor:default"><i style="background:repeating-linear-gradient(90deg,#555 0 6px,transparent 6px 12px)"></i>Road, shared path or unmarked</div>`;
+document.querySelectorAll('.lg[data-c]').forEach(el=>el.onclick=()=>{const g=groups[el.dataset.c];if(map.hasLayer(g)){map.removeLayer(g);el.classList.add('off')}else{g.addTo(map);el.classList.remove('off')}});
+document.getElementById('vtx').onchange=e=>e.target.checked?vtx.addTo(map):map.removeLayer(vtx);
+const lb=document.getElementById('lbl'),syncL=()=>{const on=lb.checked&&map.getZoom()>=14;lbls.forEach(m=>on?m.openTooltip():m.closeTooltip())};lb.onchange=syncL;map.on('zoomend',syncL);
+document.getElementById('tot').textContent=`${NET.seg.length} segments · ${km.toFixed(1)} km of trail · ${Object.keys(NET.st).length} stations and junctions`;
+map.fitBounds(L.latLngBounds(all),{padding:[20,20]});syncL();
+});
+</script></body></html>
