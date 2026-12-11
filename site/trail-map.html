@@ -186,7 +186,7 @@ const ePath=e=>CUST[e.a+'|'+e.b]||rpath(pts(e));
 // the station circles; on a line with bends it is halfway along the drawn line (often on the curve itself).
 // MK can pin a marker by hand (grid col,row), e.g. {'a|b':[7,7.4]}; none need it at present.
 const MK={};
-const WRAP={dials:['The','Dials'],duw:['Duwul','(Mt William CP)']};
+const WRAP={hg:['Budja Budja Trailhead','(Halls Gap Town Centre)'],dials:['The','Dials'],duw:['Duwul','(Mt William CP)']};
 const mpath=document.createElementNS(NS,'path'),msvg=document.createElementNS(NS,'svg');
 msvg.style.cssText='position:absolute;width:0;height:0;visibility:hidden';msvg.appendChild(mpath);document.body.appendChild(msvg);
 const mid=e=>{if(e.m)return e.m;const m=MK[e.a+'|'+e.b];if(m)return e.m=[gx(m[0]),gy(m[1])];const p=pts(e);
