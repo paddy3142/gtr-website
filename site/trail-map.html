@@ -146,9 +146,9 @@ const KM=e=>e.g?e.g.km:e.km;
 const geo=s=>{const e=E[s.i];if(!e.g)return[[N[s.from].lat,N[s.from].lng,null],[N[s.to].lat,N[s.to].lng,null]];return s.from===e.a?e.g.p:e.g.p.slice().reverse()};
 const climb=s=>{const e=E[s.i];if(!e.g)return[0,0];return s.from===e.a?[e.g.up,e.g.dn]:[e.g.dn,e.g.up]};
 const adj={};E.forEach((e,i)=>{(adj[e.a]=adj[e.a]||[]).push([e.b,i]);(adj[e.b]=adj[e.b]||[]).push([e.a,i])});
-// loop presets follow the direction of GTR's recorded routes
-const LOOPS=[['Chatauqua','cg bot j5 bul sad peak sad j2 j1 rec bot cg'],['Pinnacle','cg pin j10 won j9 j8 j6 j7 cg'],['Boronia','cg bot rec j1 del j15 bor j15 jx bmf bra j14 hg cg'],
-['Sundial','cg pin j11 sdc j12 j13 sdp j13 bel bra j14 hg cg'],['Boroka','cg j7 j6 j8 rnd bka mds sad bul j5 bot cg'],['Rosea','cg pin j11 sdc j12 rosc rosl bh j18 j17 j16 jx tan j14 hg cg']];
+// loop presets follow the direction of GTR's recorded routes; all start and finish at Budja Budja Trailhead (hg)
+const LOOPS=[['Chatauqua','hg cg bot j5 bul sad peak sad j2 j1 rec bot cg hg'],['Pinnacle','hg cg pin j10 won j9 j8 j6 j7 cg hg'],['Boronia','hg cg bot rec j1 del j15 bor j15 jx bmf bra j14 hg'],
+['Sundial','hg cg pin j11 sdc j12 j13 sdp j13 bel bra j14 hg'],['Boroka','hg cg j7 j6 j8 rnd bka mds sad bul j5 bot cg hg'],['Rosea','hg cg pin j11 sdc j12 rosc rosl bh j18 j17 j16 jx tan j14 hg']];
 const TN={e:'Easy',i:'Intermediate',a:'Advanced'},TC={e:'var(--e)',i:'var(--i)',a:'var(--a)'};
 
 let wps=[];
