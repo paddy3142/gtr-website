@@ -77,7 +77,7 @@ $E = @(
 'cg,bot,.1','bot,rec,.5','rec,j1,.3','j1,j2,.7','j2,clem,.1','j2,sad,1.3','sad,peak,.3','sad,bul,1','j5,bot,.4','j5,j6,.2','j6,ven,.1','j5,bul,.5',
 'cg,j7,.1','j7,j6,.5','j6,j8,1.3','j8,j9,.1','j9,spl,.2','j9,won,.6','won,tur,1.1','won,j10,1.3','j10,pin,.7','pin,cg,3.2','j10,gg,1','gg,j11,.7',
 'sdc,j11,1.8','j11,pin,.5','sdc,j12,.2','j12,j13,1.4','sdp,j13,.2','j13,bel,3.6','bel,bra,2.5','bra,j14,1','j14,hg,1.4','hg,del,1.2','bel,dam,.8','hg,cg,.3','j14,tan,.5','bmf,tan,1.1','tan,jx,.25',
-'bra,bmf,.3','bmf,jx,1.15','bmf,j16,1.1','jx,j15,.7','j15,bor,2.4','j15,del,1.9','j1,del,.6','jx,j16,2','j16,j17,4.3','j17,j18,4','j18,bh,.5','j18,rrt,.9','rrt,dials,4.4','dials,rmb,3.5','rmb,duw,3.3','bh,rosl,8','rosl,rosc,4.6','rosc,j12,1.7',
+'bra,bmf,.3','bmf,jx,1.15','bmf,j16,1.1','jx,j15,.7','j15,bor,2.4','j15,del,1.9','j1,del,.6','jx,j16,2','j16,j17,4.3','j17,j18,4','j18,bh,.5','j18,rrt,.9','rrt,dials,4.4','dials,rmb,3.5','rmb,duw,5.1','bh,rosl,8','rosl,rosc,4.6','rosc,j12,1.7',
 'j8,rnd,.2','rnd,bka,3.3','bka,mds,4.1','mds,sad,5.8','mds,wl,1.1','wl,wh,2.2','wh,mdn,1.3')
 "--- segments"
 $out=@()
