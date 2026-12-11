@@ -36,6 +36,7 @@ button:disabled{opacity:.45;cursor:default}
 #schem{position:relative;background:light-dark(#fbf8f1,#1a1312);border-bottom:1px solid var(--line)}
 #schem svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #schem svg text{font-family:Jost,sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fbf8f1,#1a1312);stroke-width:7px;stroke-linejoin:round;pointer-events:none}
+#schem svg g[data-id] text{pointer-events:auto}/* station names can be tapped too */
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
 .zoom button{width:42px;padding:0;font-size:20px}
 .hint{position:absolute;left:12px;bottom:10px;z-index:2;font:500 13px Jost,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--soft)}
