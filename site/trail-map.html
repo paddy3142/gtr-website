@@ -60,12 +60,16 @@ button:disabled{opacity:.45;cursor:default}
 .profw{position:relative}
 #prof{display:block;width:100%;height:40px;background:light-dark(#faf6ec,#1f1716);border-radius:6px}
 #proflbl{position:absolute;right:6px;top:2px;font:500 12.5px Jost,sans-serif;color:var(--soft)}
-#map{position:relative;background:light-dark(#e8e4d8,#2a2422)}
+#map{position:relative;background:light-dark(#f5efe0,#2a2422)}
 #nomap{position:absolute;left:10px;right:60px;bottom:10px;z-index:500;font-size:12.5px;background:var(--panel);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#22343a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:1000;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
 .draft{font-size:12px;color:var(--soft)}
 .leaflet-container{font-family:Inter,sans-serif;background:transparent}
+/* soften the topo base map so the trails and route stand out: wash out the colour here; the tile layer's opacity option (in the script) lets the cream ground show through */
+.basemap{filter:saturate(.3) contrast(.85)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .basemap{filter:saturate(.3) contrast(.85) brightness(.9)}}
+:root[data-theme=dark] .basemap{filter:saturate(.3) contrast(.85) brightness(.9)}
 @media(min-width:900px){body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}header{grid-column:1/-1}#schem{grid-row:2;grid-column:1;border-right:1px solid var(--line)}#bar{grid-row:3;grid-column:1;border-right:1px solid var(--line)}#map{grid-row:2/4;grid-column:2}}
 @media(prefers-reduced-motion:no-preference){.route path{animation:draw .5s ease-out both}@keyframes draw{from{opacity:0}}}
 </style>
@@ -242,7 +246,7 @@ let map=null,base=null,rl=null,mk=null,me=null,fitB=null,moved2=false;
 const fitMap=()=>{if(map&&fitB)map.fitBounds(fitB,{padding:[24,24],maxZoom:15,animate:false})};
 if(window.L){
   map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-37.15,142.515],12);
-  const tl=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:16,attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)'}).addTo(map);
+  const tl=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:16,className:'basemap',opacity:.75,attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)'}).addTo(map);
   let errs=0;tl.on('tileerror',()=>{if(++errs===3)$('nomap').style.display='block'});
   base=L.layerGroup(E.map(e=>L.polyline(e.g?e.g.p.map(q=>[q[0],q[1]]):[[N[e.a].lat,N[e.a].lng],[N[e.b].lat,N[e.b].lng]],{color:e.c,weight:3,opacity:e.g?.55:.35,dashArray:!e.g?'2 8':e.note?'4 6':null}))).addTo(map);
   mk=L.layerGroup(Object.values(N).filter(s=>s.name).map(s=>L.circleMarker([s.lat,s.lng],{radius:6,color:'#555',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(s.name).on('click',()=>add(s.id)))).addTo(map);
